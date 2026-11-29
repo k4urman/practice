@@ -17,3 +17,29 @@ Print a single integer — the least possible difference the teacher can obtain.
 
 5
 */
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int n, m;
+    cin >> n >> m;
+    vector<int> f(m);
+
+    for (int i = 0; i < m; i ++) {
+        cin >> f[i];
+    }
+
+    sort(f.begin(), f.end());
+
+    int x = INT_MAX;
+    for (int i = 0; i <= m-n; i++) {
+        x = min(x, f[i+n-1] - f[i]);
+    }
+
+    cout << x << endl;
+
+}
