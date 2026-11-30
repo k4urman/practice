@@ -33,3 +33,34 @@ Copy
 
 NO
 */
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    string s;
+    cin >> s;
+    string t = "hello";
+    int i = 0;
+
+    for (char c: s) {
+        if (c == t[i]) {
+            i++;
+            if (i == static_cast<int>(t.size())) {
+                break;
+            }
+        } 
+    }
+
+
+    if (i == static_cast<int>(t.size())) {
+        cout << "YES" << endl;
+    } else {
+        cout << "NO" << endl;
+    }
+
+    return 0;
+}
