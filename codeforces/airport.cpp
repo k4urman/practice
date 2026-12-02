@@ -50,3 +50,51 @@ In the first test sample the number of passengers is equal to the number of empt
 
 In the second sample the sum is maximized if the 1-st person in the queue buys a ticket to the 1-st plane, the 2-nd person — to the 2-nd plane, the 3-rd person — to the 3-rd plane, the 4-th person — to the 1-st plane. The sum is minimized if the 1-st person in the queue buys a ticket to the 1-st plane, the 2-nd person — to the 1-st plane, the 3-rd person — to the 2-nd plane, the 4-th person — to the 2-nd plane.
 */
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int n, m;
+    if (!(cin >> n >> m)){
+        return 0;
+    }
+
+    priority_queue<int> maxheap;
+    priority_queue<int, vector<int>, greater<int>> minheap;
+
+    for (int i = 0; i < m; ++i) {
+        int seats;
+        cin >> seats;
+        maxheap.push(seats);
+        minheap.push(seats);
+    }
+
+    int maxz = 0;
+    for (int i = 0; i < n; ++i) {
+        int curmax = maxheap.top();
+        maxheap.pop();
+        maxz += curmax;
+        if (curmax-1 > 0) {
+            maxheap.push(curmax - 1);
+        }
+    }
+
+    int minz = 0;
+    for (int i = 0; i < n; ++i) {
+        int curmin = minheap.top();
+        minheap.pop();
+        minz += curmin;
+        if (curmin - 1 > 0) {
+            minheap.push(curmin - 1);
+        }
+    }
+
+    cout << maxz << " " << minz << endl;
+
+    return 0;
+}
+
