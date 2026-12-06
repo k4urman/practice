@@ -68,3 +68,34 @@ In the second sample, all 4 cells are good. No two same chessmen share an edge i
 
 In the third sample, no good cells are adjacent. So you can just put 3 chessmen, no matter what their colors are.
 */
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+    int n, m;
+    cin >> n >> m;
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = 0; j < m; ++j) {
+            char cell;
+            cin >> cell;
+            if (cell == '.') {
+                if ((i + j) % 2 == 0) {
+                    cout << 'B';
+                } else {
+                    cout << 'W';
+                }
+            } else {
+                cout << '-';
+            }
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+
